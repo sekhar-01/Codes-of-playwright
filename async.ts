@@ -55,3 +55,57 @@ async function testSecondPromise(){
     }
 }
 testSecondPromise();
+
+
+
+class promiseExample{
+
+    user:string = "ram";
+
+    age:number = 28;
+
+    constructor(user:string, age:number){
+            this.user = user;
+            this.age= age;
+    }
+
+    // checkMethod():void {
+       
+    //     let check = 18 ;
+
+    //     if(this.age > check){
+    //         console.log(`The user ${this.user} age is ${this.age}, so he is eligible`)
+    //     }else{
+    //         console.log(`The user ${this.user} age is ${this.age}, so he is not eligible`)
+    //     }
+    // }
+
+
+    //using async 
+
+    async check(): Promise<string>{
+
+       return new Promise((resolve, reject)=>{
+         let eligible = 18;
+
+        if(this.age > eligible){
+            resolve(`The user ${this.user.toUpperCase()} age is ${this.age}, so he is eligible to vote for Elections`)
+        }else{
+            reject(`The user ${this.user.toUpperCase()} age is ${this.age}, so he is not eligible for voting. try again`)
+        }
+       })
+    }
+    
+}
+
+let res = new promiseExample('hima', 20);
+
+res.check().then((result)=>[
+    console.log(result)
+]).catch((error)=>{
+   console.log(error)
+})
+
+
+
+ 
